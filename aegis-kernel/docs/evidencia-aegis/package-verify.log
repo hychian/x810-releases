@@ -1,0 +1,20 @@
+=== Odin tar.md5 ===
+Aegis-KernelSU-Next-Droidspaces-SM-X810-EZI2-Odin.tar.md5: md5=11a9e2cebca00deb24f213caf89e1a97 expected=11a9e2cebca00deb24f213caf89e1a97 OK; members=[('boot.img', 100663296)]
+Rollback-boot-stock-EZI2-Odin.tar.md5: md5=43387939602ced768be9c2b1da351491 expected=43387939602ced768be9c2b1da351491 OK; members=[('boot.img', 100663296)]
+
+=== TWRP payload ===
+delivery boot sha256=24a7f165525b43285d6506fdd8b81c1451afe5e880e635bba5ba6a4bb74d8145
+payload sha256      =24a7f165525b43285d6506fdd8b81c1451afe5e880e635bba5ba6a4bb74d8145
+EXPECT_SHA          =24a7f165525b43285d6506fdd8b81c1451afe5e880e635bba5ba6a4bb74d8145
+TWRP PAYLOAD: PASS
+
+=== module zip ===
+Archive:  out/ksu-module-aegis-susfs/Aegis-SUSFS-LKM-v2.3.0.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+  4868392  11-26-2026 15:14   susfs_guard_lkm.ko
+      253  11-26-2026 15:14   module.prop
+      664  11-26-2026 15:14   post-fs-data.sh
+      596  11-26-2026 15:14   README.txt
+---------                     -------
+  4869905                     4 files

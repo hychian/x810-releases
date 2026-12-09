@@ -1,0 +1,114 @@
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -2234,6 +2234,16 @@
+ 	  SEC_CONTEXT_BACKPOINTER
+ endmenu
+ 
++config AEGIS_NS
++	bool "Aegis-NS: tag the kernel banner (display only)"
++	depends on !UH
++	default n
++	help
++	  Appends "-Aegis-NS" to the kernel version shown by /proc/version
++	  and dmesg. UTS_RELEASE, vermagic and the GKI ABI are unchanged,
++	  so the stock vendor modules keep loading. Selectable only when
++	  Samsung's micro hypervisor (UH) is disabled.
++
+ menu "Power management options"
+ 
+ source "kernel/power/Kconfig"
+--- a/drivers/Kconfig
++++ b/drivers/Kconfig
+@@ -237,5 +237,6 @@
+ 
+ source "drivers/most/Kconfig"
+ source "drivers/knox/Kconfig"
++source "drivers/kernelsu/Kconfig"
+ 
+ endmenu
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -189,3 +189,4 @@
+ obj-$(CONFIG_MOST)		+= most/
+ obj-$(CONFIG_UH)		+= uh/
+ obj-y				+= knox/
++obj-$(CONFIG_KSU)		+= kernelsu/
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -1122,7 +1122,8 @@
+ #endif
+ 	if (!initial_idmapping(fs_userns))
+ #ifdef CONFIG_KDP_NS
+-		((struct kdp_mount *)mnt)->mnt->mnt_userns = get_user_ns(fs_userns);
++		kdp_set_mnt_userns(((struct kdp_mount *)mnt)->mnt,
++				   get_user_ns(fs_userns));
+ #else
+ 		mnt->mnt.mnt_userns = get_user_ns(fs_userns);
+ #endif
+@@ -4124,7 +4125,11 @@
+ 		goto err_unlock;
+ 	}
+ 	newmount.dentry = dget(fc->root);
++#ifdef CONFIG_KDP_NS
++	kdp_assign_mnt_flags(newmount.mnt, mnt_flags);
++#else
+ 	newmount.mnt->mnt_flags = mnt_flags;
++#endif
+ 
+ 	/* We've done the mount bit - now move the file context into more or
+ 	 * less the same state as if we'd done an fspick().  We don't want to
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -1074,8 +1074,8 @@
+ 	struct nameidata		*nameidata;
+ 
+ #ifdef CONFIG_SYSVIPC
+-	struct sysv_sem			sysvsem;
+-	struct sysv_shm			sysvshm;
++	// struct sysv_sem			sysvsem;
++	// struct sysv_shm			sysvshm;
+ #endif
+ #ifdef CONFIG_DETECT_HUNG_TASK
+ 	unsigned long			last_switch_count;
+@@ -1518,9 +1518,15 @@
+ 	ANDROID_KABI_RESERVE(3);
+ 	ANDROID_KABI_RESERVE(4);
+ 	ANDROID_KABI_RESERVE(5);
++
++#ifdef CONFIG_SYSVIPC
++	ANDROID_KABI_USE(6, struct sysv_sem sysvsem);
++	_ANDROID_KABI_REPLACE(ANDROID_KABI_RESERVE(7); ANDROID_KABI_RESERVE(8), struct sysv_shm sysvshm);
++#else
+ 	ANDROID_KABI_RESERVE(6);
+ 	ANDROID_KABI_RESERVE(7);
+ 	ANDROID_KABI_RESERVE(8);
++#endif
+ 
+ 	/*
+ 	 * New fields for task_struct should be added above here, so that
+--- a/init/version.c
++++ b/init/version.c
+@@ -35,13 +35,21 @@
+ };
+ EXPORT_SYMBOL_GPL(init_uts_ns);
+ 
++/* Aegis-NS: display-only tag. UTS_RELEASE, vermagic and the GKI ABI stay
++ * untouched so the stock vendor modules keep loading. */
++#ifdef CONFIG_AEGIS_NS
++#define AEGIS_BANNER_SUFFIX "-Aegis-NS"
++#else
++#define AEGIS_BANNER_SUFFIX ""
++#endif
++
+ /* FIXED STRINGS! Don't touch! */
+ const char linux_banner[] =
+-	"Linux version " UTS_RELEASE " (" LINUX_COMPILE_BY "@"
++	"Linux version " UTS_RELEASE AEGIS_BANNER_SUFFIX " (" LINUX_COMPILE_BY "@"
+ 	LINUX_COMPILE_HOST ") (" LINUX_COMPILER ") " UTS_VERSION "\n";
+ 
+ const char linux_proc_banner[] =
+-	"%s version %s"
++	"%s version %s" AEGIS_BANNER_SUFFIX
+ 	" (" LINUX_COMPILE_BY "@" LINUX_COMPILE_HOST ")"
+ 	" (" LINUX_COMPILER ") %s\n";
+ 

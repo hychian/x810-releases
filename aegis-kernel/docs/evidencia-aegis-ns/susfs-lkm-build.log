@@ -1,0 +1,66 @@
+make: Entering directory '/work/src/src-kernel-1/kernel_platform-ksunext/common'
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_main.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/patch_memory.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/symbol_resolver.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/lsm_hook.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_uname.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_kstat.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/sus_map.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/sus_path.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/sus_mount.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/spoof_cmdline.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_open_redirect.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_enable_log.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_avc_spoof.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_supercall.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_hide_syms.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/imports_guard.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/ksu_umount_gate.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_fp_hook.o
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_opath.o
+  AR [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_guard_lkm.o
+  LTO [M] /work/out/aegis-ns-gki/susfs-lkm-src/susfs_guard_lkm.lto.o
+  MODPOST /work/out/aegis-ns-gki/susfs-lkm-src/Module.symvers
+WARNING: modpost: "task_work_add" [/work/out/aegis-ns-gki/susfs-lkm-src/susfs_guard_lkm.ko] undefined!
+WARNING: modpost: "saved_boot_config" [/work/out/aegis-ns-gki/susfs-lkm-src/susfs_guard_lkm.ko] undefined!
+WARNING: modpost: "init_mm" [/work/out/aegis-ns-gki/susfs-lkm-src/susfs_guard_lkm.ko] undefined!
+WARNING: modpost: "dcache_clean_inval_poc" [/work/out/aegis-ns-gki/susfs-lkm-src/susfs_guard_lkm.ko] undefined!
+WARNING: modpost: "copy_to_kernel_nofault" [/work/out/aegis-ns-gki/susfs-lkm-src/susfs_guard_lkm.ko] undefined!
+WARNING: modpost: "__set_fixmap" [/work/out/aegis-ns-gki/susfs-lkm-src/susfs_guard_lkm.ko] undefined!
+  CC [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_guard_lkm.mod.o
+  LD [M]  /work/out/aegis-ns-gki/susfs-lkm-src/susfs_guard_lkm.ko
+  BTF [M] /work/out/aegis-ns-gki/susfs-lkm-src/susfs_guard_lkm.ko
+make: Leaving directory '/work/src/src-kernel-1/kernel_platform-ksunext/common'
+=== susfs_guard_lkm.ko ===
+-rw-r--r--. 1 root root 4879712 Nov 27 06:46 /work/out/aegis-ns-gki/susfs_guard_lkm.ko
+857cce6b57d584e0655cd8feb2d0cb24ac6c582c3f5c1c01047b04ed32edbb48  /work/out/aegis-ns-gki/susfs_guard_lkm.ko
+String dump of section '.modinfo':
+[     0] parmtype=expose_proc:bool
+[    1a] parmtype=fail_layer:int
+[    32] license=GPL
+[    3e] import_ns=VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver
+[    82] description=SUSFS guard LKM (susfs_guard_lkm) v2.3.0-gki
+[    bb] parmtype=release:string
+[    d3] parmtype=version:string
+[    eb] parmtype=uname_spoof_enabled:bool
+[   10d] parm=release:fake uname release (insmod override)
+[   13f] parm=version:fake uname version (insmod override)
+[   171] parm=uname_spoof_enabled:enable uname spoofing (insmod override)
+[   1b2] parmtype=map_ino:ulong
+[   1c9] parmtype=walk_dbg:int
+[   1df] parmtype=hide_name:string
+[   1f9] parmtype=no_extra:int
+[   20f] parmtype=hide_from_apps:int
+[   22b] parmtype=min_mnt_id:ulong
+[   245] parmtype=su_ctx:string
+[   25c] parmtype=mount_dbg:int
+[   273] parmtype=bootconfig:string
+[   28e] parmtype=or_su_ctx:string
+[   2a8] parmtype=enable_log:bool
+[   2c1] parmtype=avc_su_ctx:string
+[   2dc] parmtype=avc_priv_app_ctx:string
+[   2fd] parmtype=opath_test:int
+[   315] parmtype=opath_dump:int
+[   32d] vermagic=5.15.189-android13-8-33413632-abX810XXS6EZI2 SMP preempt mod_unload modversions aarch64
+[   38e] name=susfs_guard_lkm
+[   3a3] depends=

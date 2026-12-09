@@ -1,0 +1,22 @@
+--- out/aegis-gki/.config	2026-11-26 16:08:18.440649729 -0400
++++ out/aegis-ns-gki/.config	2026-11-27 02:17:51.876185301 -0400
+@@ -529,16 +529,11 @@
+ #
+ # Hypervisor
+ #
+-CONFIG_UH=y
+-CONFIG_RKP=y
+-# CONFIG_RKP_FIMC_CHECK is not set
+-CONFIG_KDP=y
+-CONFIG_KDP_CRED=y
+-CONFIG_KDP_NS=y
+-# CONFIG_RKP_TEST is not set
+-# CONFIG_KDP_TEST is not set
++# CONFIG_UH is not set
+ # end of Hypervisor
+ 
++CONFIG_AEGIS_NS=y
++
+ #
+ # Power management options
+ #

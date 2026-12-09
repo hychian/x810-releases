@@ -1,0 +1,30 @@
+=== 1. kernelrelease ===
+built : 5.15.189-android13-8-33413632-abX810XXS6EZI2
+expect: 5.15.189-android13-8-33413632-abX810XXS6EZI2
+OK
+
+=== 2. vermagic of a built module ===
+module: 5.15.189-android13-8-33413632-abX810XXS6EZI2 SMP preempt mod_unload modversions aarch64
+expect: 5.15.189-android13-8-33413632-abX810XXS6EZI2 SMP preempt mod_unload modversions aarch64
+OK
+
+=== 3. symbol CRCs against stock vendor module ===
+vendor exports in kernel_platform-ksunext/msm-kernel: 34521
+~/x810-oneui-kernel/out/aegis-gki/Module.symvers: 16122 exported symbols
+vendor exports (external, not in GKI): 34521 symbols
+
+== ~/x810-oneui-kernel/stock-ezi2/stm_ts_fts1b90a.ko
+vermagic: 5.15.189-android13-8-33413632-abX810XXS6EZI2 SMP preempt mod_unload modversions aarch64
+versioned symbols: 118 | match: 84 | external vendor symbols: 34 | missing from Module.symvers: 0 | CRC mismatch: 0
+  EXTERNAL dump_callbacks (vendor export, 0x3d66d8d9)
+  EXTERNAL sec_cmd_exit (vendor export, 0xd5b8ecb9)
+  EXTERNAL sec_cmd_init (vendor export, 0x23127c88)
+  EXTERNAL sec_cmd_send_event_to_user (vendor export, 0x05bbed30)
+  EXTERNAL sec_cmd_set_cmd_exit (vendor export, 0xaa70194a)
+  ... and 29 more vendor exports
+
+=== 4. CFI type IDs (stock Image set must be covered) ===
+stock type IDs: 5 | built: 5
+OK: all stock type IDs found in the built Image
+
+=== VERIFY: PASS ===

@@ -1,0 +1,51 @@
+base exports: 15506
+new exports : 16122
+common      : 15506
+added       : 616
+removed     : 0
+changed CRC/export: 0
+
+added symbols (first 40):
+  __SCK__tp_func_ff_layout_commit_error
+  __SCK__tp_func_ff_layout_read_error
+  __SCK__tp_func_ff_layout_write_error
+  __SCK__tp_func_nfs4_pnfs_commit_ds
+  __SCK__tp_func_nfs4_pnfs_read
+  __SCK__tp_func_nfs4_pnfs_write
+  __SCK__tp_func_nfs_fsync_enter
+  __SCK__tp_func_nfs_fsync_exit
+  __SCK__tp_func_nfs_xdr_bad_filehandle
+  __SCK__tp_func_nfs_xdr_status
+  __SCK__tp_func_pnfs_mds_fallback_pg_get_mirror_count
+  __SCK__tp_func_pnfs_mds_fallback_pg_init_read
+  __SCK__tp_func_pnfs_mds_fallback_pg_init_write
+  __SCK__tp_func_pnfs_mds_fallback_read_done
+  __SCK__tp_func_pnfs_mds_fallback_read_pagelist
+  __SCK__tp_func_pnfs_mds_fallback_write_done
+  __SCK__tp_func_pnfs_mds_fallback_write_pagelist
+  __put_user_ns
+  __rpc_wait_for_completion_task
+  __traceiter_ff_layout_commit_error
+  __traceiter_ff_layout_read_error
+  __traceiter_ff_layout_write_error
+  __traceiter_nfs4_pnfs_commit_ds
+  __traceiter_nfs4_pnfs_read
+  __traceiter_nfs4_pnfs_write
+  __traceiter_nfs_fsync_enter
+  __traceiter_nfs_fsync_exit
+  __traceiter_nfs_xdr_bad_filehandle
+  __traceiter_nfs_xdr_status
+  __traceiter_pnfs_mds_fallback_pg_get_mirror_count
+  __traceiter_pnfs_mds_fallback_pg_init_read
+  __traceiter_pnfs_mds_fallback_pg_init_write
+  __traceiter_pnfs_mds_fallback_read_done
+  __traceiter_pnfs_mds_fallback_read_pagelist
+  __traceiter_pnfs_mds_fallback_write_done
+  __traceiter_pnfs_mds_fallback_write_pagelist
+  __tracepoint_ff_layout_commit_error
+  __tracepoint_ff_layout_read_error
+  __tracepoint_ff_layout_write_error
+  __tracepoint_nfs4_pnfs_commit_ds
+  ... and 576 more
+
+OK: no existing exported-symbol CRC changed

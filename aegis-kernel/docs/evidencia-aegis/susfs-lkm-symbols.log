@@ -1,0 +1,216 @@
+=== susfs_guard_lkm.ko: undefined symbols vs System.map ===
+
+ko: 4868392 bytes
+sha256: d3a5a22f10264e154c181765c84ac17edae72b437e297eb73597ef241f1939b3
+
+--- .modinfo (vermagic/name/description) ---
+[    82] description=SUSFS guard LKM (susfs_guard_lkm) v2.3.0-gki
+[   32d] vermagic=5.15.189-android13-8-33413632-abX810XXS6EZI2 SMP preempt mod_unload modversions aarch64
+[   38e] name=susfs_guard_lkm
+
+--- undefined symbols ---
+__arch_clear_user
+__arch_copy_from_user
+__arch_copy_to_user
+arm64_const_caps_ready
+arm64_use_ng_mappings
+bcmp
+cancel_delayed_work_sync
+__cfi_slowpath_diag
+__check_object_size
+copy_from_kernel_nofault
+copy_to_kernel_nofault
+cpu_hwcap_keys
+cpu_hwcaps
+__cpu_online_mask
+dcache_clean_inval_poc
+delayed_work_timer_fn
+__find_vma
+fput
+gic_nonsecure_priorities
+ihold
+init_mm
+iput
+kdp_set_cred_non_rcu
+kdp_usecount_dec_and_test
+kdp_usecount_inc
+kern_path
+kfree
+kmalloc_caches
+kmalloc_order_trace
+kmem_cache_alloc_trace
+kstrdup
+kstrtoll
+kvfree
+kvmalloc_node
+__list_add_valid
+__list_del_entry_valid
+memchr
+memcpy
+memmove
+memset
+memstart_addr
+module_put
+msleep
+mutex_lock
+mutex_trylock
+mutex_unlock
+__num_online_cpus
+override_creds
+param_ops_bool
+param_ops_int
+param_ops_string
+param_ops_ulong
+path_put
+_printk
+proc_create
+proc_remove
+__put_cred
+queue_delayed_work_on
+___ratelimit
+_raw_spin_lock
+_raw_spin_lock_irqsave
+_raw_spin_unlock
+_raw_spin_unlock_irqrestore
+__rcu_read_lock
+__rcu_read_unlock
+register_kprobe
+register_kretprobe
+revert_creds
+saved_boot_config
+scnprintf
+security_secctx_to_secid
+seq_lseek
+seq_printf
+seq_puts
+seq_read
+seq_write
+__set_fixmap
+single_open
+single_release
+snprintf
+__stack_chk_fail
+stop_machine
+strcmp
+strlen
+strncmp
+strnlen
+strnlen_user
+strrchr
+strscpy
+strstr
+synchronize_rcu
+system_wq
+task_work_add
+tracepoint_probe_register
+tracepoint_probe_unregister
+try_module_get
+__ubsan_handle_cfi_check_fail_abort
+unregister_kprobe
+unregister_kretprobe
+vsnprintf
+
+--- resolution against System.map ---
+OK   ___ratelimit
+OK   __arch_clear_user
+OK   __arch_copy_from_user
+OK   __arch_copy_to_user
+OK   __cfi_slowpath_diag
+OK   __check_object_size
+OK   __cpu_online_mask
+OK   __find_vma
+OK   __list_add_valid
+OK   __list_del_entry_valid
+OK   __num_online_cpus
+OK   __put_cred
+OK   __rcu_read_lock
+OK   __rcu_read_unlock
+OK   __set_fixmap
+OK   __stack_chk_fail
+OK   __ubsan_handle_cfi_check_fail_abort
+OK   _printk
+OK   _raw_spin_lock
+OK   _raw_spin_lock_irqsave
+OK   _raw_spin_unlock
+OK   _raw_spin_unlock_irqrestore
+OK   arm64_const_caps_ready
+OK   arm64_use_ng_mappings
+OK   bcmp
+OK   cancel_delayed_work_sync
+OK   copy_from_kernel_nofault
+OK   copy_to_kernel_nofault
+OK   cpu_hwcap_keys
+OK   cpu_hwcaps
+OK   dcache_clean_inval_poc
+OK   delayed_work_timer_fn
+OK   fput
+OK   gic_nonsecure_priorities
+OK   ihold
+OK   init_mm
+OK   iput
+OK   kdp_set_cred_non_rcu
+OK   kdp_usecount_dec_and_test
+OK   kdp_usecount_inc
+OK   kern_path
+OK   kfree
+OK   kmalloc_caches
+OK   kmalloc_order_trace
+OK   kmem_cache_alloc_trace
+OK   kstrdup
+OK   kstrtoll
+OK   kvfree
+OK   kvmalloc_node
+OK   memchr
+OK   memcpy
+OK   memmove
+OK   memset
+OK   memstart_addr
+OK   module_put
+OK   msleep
+OK   mutex_lock
+OK   mutex_trylock
+OK   mutex_unlock
+OK   override_creds
+OK   param_ops_bool
+OK   param_ops_int
+OK   param_ops_string
+OK   param_ops_ulong
+OK   path_put
+OK   proc_create
+OK   proc_remove
+OK   queue_delayed_work_on
+OK   register_kprobe
+OK   register_kretprobe
+OK   revert_creds
+OK   saved_boot_config
+OK   scnprintf
+OK   security_secctx_to_secid
+OK   seq_lseek
+OK   seq_printf
+OK   seq_puts
+OK   seq_read
+OK   seq_write
+OK   single_open
+OK   single_release
+OK   snprintf
+OK   stop_machine
+OK   strcmp
+OK   strlen
+OK   strncmp
+OK   strnlen
+OK   strnlen_user
+OK   strrchr
+OK   strscpy
+OK   strstr
+OK   synchronize_rcu
+OK   system_wq
+OK   task_work_add
+OK   tracepoint_probe_register
+OK   tracepoint_probe_unregister
+OK   try_module_get
+OK   unregister_kprobe
+OK   unregister_kretprobe
+OK   vsnprintf
+
+TOTAL=100 MISS=0
+RESULT: PASS (all undefined symbols present in System.map)

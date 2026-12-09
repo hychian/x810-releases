@@ -1,0 +1,15 @@
+OK   partition size  [100663296 == 100663296]
+OK   boot magic
+OK   header version  [4]
+OK   header size  [1584]
+OK   kernel_size == Image size  [50895360 == 50895360]
+OK   ramdisk_size == 0  [0]
+OK   boot signature_size == 0  [0]
+OK   os_version  [0x1a0001a9]
+OK   embedded kernel == Image
+OK   SEANDROIDENFORCE marker  [@ 50900992, got b'SEANDROIDENFORCE']
+OK   AVB footer magic
+OK   AVB vbmeta inside image  [offset 50905088, size 512, original 50905088]
+OK   AVB vbmeta magic
+OK   AVB algorithm NONE  [NONE]
+=== BOOT VERIFY: PASS ===

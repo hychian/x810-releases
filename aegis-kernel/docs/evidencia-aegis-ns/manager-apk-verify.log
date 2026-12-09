@@ -1,0 +1,4 @@
+cert size : 998 (expected 998)
+cert hash : 79e590113c4c4c0c222978e413a5faa801666957b1212a328e46c00c69821bf7
+expected  : 79e590113c4c4c0c222978e413a5faa801666957b1212a328e46c00c69821bf7
+OK: kernel will recognize this manager
