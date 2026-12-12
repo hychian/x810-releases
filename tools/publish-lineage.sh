@@ -21,7 +21,11 @@ OUT="$(cd "${1:?ruta a out/target/product/$DEVICE}" && pwd)"
 NOTES="${2:-}"
 
 die() { echo "ERROR: $*" >&2; exit 1; }
-prop() { grep -m1 "^$1=" "$OUT/system/build.prop" | cut -d= -f2-; }
+# En LineageOS 24 las ro.lineage.* están en product/etc/build.prop, no en system.
+prop() {
+  { grep -h -m1 "^$1=" "$OUT/system/build.prop" "$OUT/product/etc/build.prop" \
+      "$OUT/system_ext/etc/build.prop" 2>/dev/null || true; } | head -1 | cut -d= -f2-
+}
 
 [ -f "$OUT/system/build.prop" ] || die "no hay $OUT/system/build.prop"
 ZIP="$(ls -t "$OUT"/lineage-*-"$DEVICE".zip 2>/dev/null | head -1)"
