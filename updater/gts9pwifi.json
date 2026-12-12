@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "datetime": 1797047985,
+    "type": "unofficial",
+    "version": "24.0",
+    "files": [
+      {
+        "filename": "lineage-24.0-20261212-UNOFFICIAL-gts9pwifi.zip",
+        "os_patch_level": "2026-12-01",
+        "os_sdk_level": 37,
+        "sha256": "ddd9367ca37780153fcac928d44e8eaa450daaf178afba0c3d2601af2b293665",
+        "size": 1633449917,
+        "url": "https://github.com/hychian/x810-releases/releases/download/lineage-24.0-20261212/lineage-24.0-20261212-UNOFFICIAL-gts9pwifi.zip"
+      }
+    ]
+  }
+]
