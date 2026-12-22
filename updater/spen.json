@@ -1,0 +1,11 @@
+{
+  "versionCode": 11,
+  "versionName": "0.7.1",
+  "url": "https://github.com/hychian/x810-releases/releases/download/spen-v0.7.1/spen-lineage-0.7.1.apk",
+  "sha256": "5e21bca52d7b23dbf72566b8c197c6492cc838aedd3ec1df58094ebfa5f6b8d8",
+  "size": 75138,
+  "notes": {
+    "es": "Notas fijas en la pantalla. Actualizaciones desde la app. Con la pantalla apagada, la nota se abre a la primera aunque acabes de usar la app S-Pen.",
+    "en": "Sticky notes on the screen. Updates inside the app. With the screen off, the note opens at the first press even right after using the S-Pen app."
+  }
+}
