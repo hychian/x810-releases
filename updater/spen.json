@@ -1,11 +1,11 @@
 {
-  "versionCode": 11,
-  "versionName": "0.7.1",
-  "url": "https://github.com/hychian/x810-releases/releases/download/spen-v0.7.1/spen-lineage-0.7.1.apk",
-  "sha256": "5e21bca52d7b23dbf72566b8c197c6492cc838aedd3ec1df58094ebfa5f6b8d8",
-  "size": 75138,
+  "versionCode": 12,
+  "versionName": "0.8.0",
+  "url": "https://github.com/hychian/x810-releases/releases/download/spen-v0.8.0/spen-lineage-0.8.0.apk",
+  "sha256": "7384206e4ed323bc564dfaa8e02e785188fcd2dd826957b9bf6757720ee63912",
+  "size": 96252,
   "notes": {
-    "es": "Notas fijas en la pantalla. Actualizaciones desde la app. Con la pantalla apagada, la nota se abre a la primera aunque acabes de usar la app S-Pen.",
-    "en": "Sticky notes on the screen. Updates inside the app. With the screen off, the note opens at the first press even right after using the S-Pen app."
+    "es": "Recortar: marca una parte de la pantalla con el lápiz (rectángulo, a mano u óvalo) para copiarla, compartirla, guardarla o fijarla encima de las demás apps. Ajuste nuevo para elegir los botones del menú. Primera versión del recorte: todavía sin probar en la tablet.",
+    "en": "Clip: mark a part of the screen with the pen (rectangle, freehand or oval) to copy, share, save or pin it over the other apps. New setting to choose the menu buttons. First version of clipping: not tried on the tablet yet."
   }
 }
